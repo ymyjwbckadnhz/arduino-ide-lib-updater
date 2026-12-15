@@ -1,0 +1,84 @@
+{
+  "name": "arduino-lib-updater",
+  "displayName": "Arduino Lib Updater",
+  "description": "一键关闭 Arduino IDE，用 arduino-cli 更新全部库（失败自动重试），完成后自动重新打开 IDE。",
+  "version": "1.0.0",
+  "publisher": "local",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ymyjwbckadnhz/arduino-ide-lib-updater.git"
+  },
+  "homepage": "https://github.com/ymyjwbckadnhz/arduino-ide-lib-updater#readme",
+  "bugs": {
+    "url": "https://github.com/ymyjwbckadnhz/arduino-ide-lib-updater/issues"
+  },
+  "engines": {
+    "vscode": "^1.82.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "arduino",
+    "library",
+    "update",
+    "cli",
+    "arduino-ide"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "arduinoLibUpdater.updateAll",
+        "title": "更新全部库（关闭 IDE → CLI → 重开）",
+        "category": "Arduino Lib Updater"
+      },
+      {
+        "command": "arduinoLibUpdater.openLog",
+        "title": "打开最近一次更新日志",
+        "category": "Arduino Lib Updater"
+      }
+    ],
+    "configuration": {
+      "title": "Arduino Lib Updater",
+      "properties": {
+        "arduinoLibUpdater.retries": {
+          "type": "number",
+          "default": 3,
+          "minimum": 1,
+          "maximum": 6,
+          "description": "arduino-cli lib upgrade 失败后的最大尝试次数（包含第一次）。"
+        },
+        "arduinoLibUpdater.attemptTimeoutSec": {
+          "type": "number",
+          "default": 300,
+          "minimum": 30,
+          "maximum": 1800,
+          "description": "每次升级尝试的超时时间（秒）。超时后会结束本次尝试并重试。"
+        },
+        "arduinoLibUpdater.updateIndexFirst": {
+          "type": "boolean",
+          "default": true,
+          "description": "升级前先执行 arduino-cli lib update-index 刷新库索引。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "package": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package.ps1",
+    "deploy": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1",
+    "test": "npm run compile && node test/smoke-test.js && node test/result-test.js && node test/live-spawn-test.js",
+    "build:wmic": "powershell -NoProfile -ExecutionPolicy Bypass -File wmic-compat/build.ps1",
+    "test:wmic": "powershell -NoProfile -ExecutionPolicy Bypass -File wmic-compat/test.ps1"
+  },
+  "devDependencies": {
+    "@types/node": "^16.18.0",
+    "@types/vscode": "^1.82.0",
+    "typescript": "^5.4.0"
+  }
+}

@@ -1,0 +1,19 @@
+# Local build output and dependency links
+node_modules/
+out/
+*.vsix
+
+# Test sandboxes (created by test/helpers.js)
+_test/
+
+# Old local cache/backup, never publish
+_backup/
+
+# WMIC shim build output (release artifacts only)
+wmic-compat/dist/
+
+# Logs and editor/OS noise
+*.log
+.vscode/
+.DS_Store
+Thumbs.db
